@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geo Diary</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <!-- Goggle Font CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    <!-- Animate CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body class="bg-[#F8FAFB] font-[inter]">
+    <header class="bg-linear-100/oklch from-[#1A968E] via-[#2186AF] to-[#2C75B6] px-5 py-10.5 ">
+        <!-- Main Title -->
+        <div class="flex gap-3.5 justify-center items-center mb-5 animate__animated animate__fadeInUp relative">
+            <!-- Buble Icon -->
+            <div class="text-slate-100/15 absolute left-5 top-0 -translate-y-1.5">
+                <i class="fa-solid fa-circle text-8xl animate__animated animate__bounce animate__slow animate__infinite"></i>
+                <i class="fa-solid fa-circle text-6xl -translate-x-10 translate-y-5 animate__animated animate__bounce animate__slower animate__infinite"></i>
+            </div>
+            <div class="absolute bottom-0 right-0 translate-y-15">
+                <i class="fa-solid fa-circle text-slate-100/15 text-8xl animate__animated animate__bounce animate__slower animate__infinite"></i>
+            </div>
+
+            <!-- Icon -->
+            <div class="bg-slate-100/25 text-slate-100 text-3xl p-5 h-15 w-15 flex items-center justify-center rounded-2xl">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-slate-100 font-bold text-5xl md:text-6xl transition-all duration-200">GeoDiary</h1>
+        </div>
+
+        <!-- Sub Title -->
+        <p class="text-xl text-center font-medium text-slate-100 animate__animated animate__fadeInUp">Lokasi, Catatan , Dan Kenangan</p>
+    </header>
+
+    <main>
+        <section class="py-10.5 w-[90%] max-w-5xl mx-auto grid gap-10 md:grid-cols-2">
+            <!-- Location -->
+            <div class="p-7.5 bg-white shadow-md shadow-slate-800/15 rounded-2xl">
+                <!-- Card Header -->
+                <header class="flex items-center gap-3.5 mb-5.5 animate__animated animate__fadeInUp">
+                    <!-- Icon -->
+                    <div class="p-5 w-11 h-11 flex items-center justify-center text-lg text-slate-100 bg-linear-100/oklch from-[#2DB4B4] to-[#2DADC7] rounded-2xl">
+                        <i class="fa-solid fa-location-arrow"></i>
+                    </div>
+
+                    <!-- Title -->
+                    <h1 class="font-bold text-2xl">Lokasi Saat Ini</h1>
+                </header>
+
+                <!-- Card Body -->
+                <div id="locationContainer">
+                    
+                </div>
+            </div>
+
+            <!-- Input Note -->
+            <div class="p-7.5 bg-white shadow-md shadow-slate-800/15 rounded-2xl space-y-5.5">
+                <!-- Card Header -->
+                <header class="flex items-center gap-3.5 animate__animated animate__fadeInUp">
+                    <!-- Icon -->
+                    <div class="p-5 w-11 h-11 flex items-center justify-center text-lg text-slate-100 bg-linear-100/oklch from-[#1C9496] to-[#287CB4] rounded-2xl">
+                        <i class="fa-solid fa-pencil"></i>
+                    </div>
+
+                    <!-- Title -->
+                    <h1 class="font-bold text-2xl">Buat Catatan Baru</h1>
+                </header>
+
+                <!-- Form -->
+                <div class="space-y-5.5">
+                    <!-- Warning Message -->
+                    <div id="warningMessage" class="animate__animated animate__fadeInUp flex items-center gap-3.5 bg-[#EAF9F8] p-5 rounded-2xl">
+                        <!-- Icon -->
+                        <div class="text-[#1A968E]">
+                            <i class="fa-solid fa-info"></i>
+                        </div>
+
+                        <p>Dapatkan Lokasi Anda Terlebih Dahulu Untuk Membuat Catatan.</p>
+                    </div>
+
+                    <!-- Input -->
+                    <form action="#">
+                        <!-- Note Title Input -->
+                        <div class="mb-5.5 animate__animated animate__fadeInUp">
+                            <label for="fTitle" class="font-medium text-lg block mb-3.5 ">Judul Catatan</label> 
+                            <input id="fTitle" required disabled type="text" placeholder="Contoh : Pantai Kutat Yang Indah" class="cursor-not-allowed w-full px-5.5 py-3.5 bg-[#F8FAFB] border-2 border-slate-500/5 rounded-2xl placeholder:text-slate-500/35 outline-none focus:ring-3 focus:ring-[#1A968E] transition-all duration-200">  
+                         </div>
+
+                        <!-- Description -->
+                        <div class="mb-5.5 animate__animated animate__fadeInUp">
+                            <label for="fDescription" class="font-medium text-lg block mb-3.5">Deskripsi</label> 
+                            <textarea disabled required id="fDescription" placeholder="Ceritakan Pengalaman Anda Ditempat Ini" class="w-full cursor-not-allowed px-5.5 py-3.5 bg-[#F8FAFB] border-2 border-slate-500/5 rounded-2xl placeholder:text-slate-500/35 outline-none focus:ring-3 focus:ring-[#1A968E] transition-all duration-200 resize-none"></textarea>
+                        </div>
+
+                        <!-- Button -->
+                        <div class="animate__animated animate__fadeInUp">
+                            <button type="button" id="saveNoteBtn" disabled class="w-full cursor-not-allowed bg-linear-to-r/oklch from-[#1B978E]/50 via-[#1F8AAD]/50 to-[#2D74B7]/50 text-slate-100 font-semibold text-xl text-center flex gap-3.5 justify-center items-center px-5.5 py-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-200">
+                                <i class="fa-regular fa-floppy-disk"></i>
+                                Simpan Catatan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Note History -->
+            <div class="md:col-span-2">
+                <!-- Card Header -->
+                <header class="flex items-center gap-3.5 animate__animated animate__fadeInUp mb-5.5">
+                    <!-- Icon -->
+                    <div class="p-5 w-11 h-11 flex items-center justify-center text-xl text-slate-800 bg-[#EAF2F6] rounded-2xl">
+                        <i class="fa-regular fa-note-sticky"></i>
+                    </div>
+
+                    <!-- Title -->
+                    <h1 class="font-bold text-2xl">Riwayat Catatan</h1>
+
+                    <!-- Book Counter -->
+                    <div id="noteCounter" class="w-8 h-8 bg-[#1B988D] text-lg  text-slate-100 font-medium flex justify-center items-center rounded-full">
+                    </div>
+                </header> 
+                
+                <!-- Search -->
+                <div id="searchInputContainer" class="animate__animated animate__fadeInUp hidden mb-5.5 relative">
+                    <!-- Icon -->
+                    <i class="fa-solid fa-magnifying-glass absolute text-xl -translate-y-1/2 top-1/2 left-5 text-slate-500"></i>
+
+                    <!-- Input -->
+                    <input type="search" id="fSearch" placeholder="Cari Catatan Berdasarkan Judul Buku" class="border-2 border-slate-500/25 px-15.5 py-3.5 rounded-2xl text-lg w-full focus:ring-2 outline-[#19A68E] focus:ring-[#1A968E] placeholder:text-slate-500 transition-all duration-200">
+                </div>
+
+                <!-- SeeAll Button -->
+                <div class="mb-5.5">
+                    <button id="seeAllBtn" type="button" class="bg-linear-to-r/oklch from-[#2EB8AD] via-[#2DB1BE] to-[#2CAACF] text-slate-100 rounded-2xl cursor-pointer px-5.5 py-3.5 w-full text-lg gap-5.5 hidden items-center justify-center text-center hover:scale-105 duration-200 transition-all">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Lihat Semua Lokasi Di Map
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </button>
+                </div>
+
+                <!-- Note Container -->
+                <div id="noteContainer" class="grid gap-5">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#FCFDFD] p-10  border-t border-t-slate-800/15 space-y-1.5 text-center text-slate-500">
+        <p class="font-medium text-lg">Dibuat dengan 💖 Ynhaein88 © 2025</p>
+        <p class="text-sm">Data Tersimpan Di Lokas Browser Anda</p>
+    </footer>
+    <!-- Sweet Alert Js -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="index.js"></script>
+</body>
+</html>
